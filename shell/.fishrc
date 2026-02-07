@@ -1,0 +1,21 @@
+source /usr/share/cachyos-fish-config/cachyos-config.fish
+
+alias bashprofile='vim ~/.config/fish/config.fish'
+alias ls='ls --color -l -n'
+alias mkdir='mkdir -pv'
+alias rm='rm -i'
+alias cp='cp -i'
+alias mv='mv -i'
+alias reload='source ~/.config/fish/config.fish'
+alias vim='nvim'
+alias dev='$HOME/sc'
+alias mux='tmuxinator'
+
+# >>> JVM installed by coursier >>>
+set -gx JAVA_HOME "/home/richie/.cache/coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%252B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz/jdk-21.0.10+7"
+set -gx PATH "$PATH:/home/richie/.cache/coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%252B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz/jdk-21.0.10+7/bin"
+# <<< JVM installed by coursier <<<
+
+# >>> coursier install directory >>>
+set -gx PATH "$PATH:/home/richie/.local/share/coursier/bin"
+# <<< coursier install directory <<<

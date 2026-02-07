@@ -1,0 +1,22 @@
+#! /usr/bin/env bash
+
+FISH_CONFIG_DIR="$HOME/.config/fish"
+
+# Install Golang
+if [[ ! command -v go &> /dev/null ]];
+then
+    echo "Installing Golang..."
+    curl -O https://dl.google.com/go/go1.20.5.linux-amd64.tar.gz
+    sudo tar -C /usr/local -xzf go1.20.5.linux-amd64.tar.gz
+    rm go1.20.5.linux-amd64.tar.gz
+else
+    echo "Golang is already installed."
+fi
+# Install Scala/Coursier
+
+# On x86-64 (aka AMD64)
+echo "Installing Coursier..."
+curl -fL "https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" | gzip -d > /tmp/cs && chmod +x /tmp/cs
+./tmp/cs setup --yes
+
+

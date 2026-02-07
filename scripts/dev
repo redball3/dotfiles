@@ -1,0 +1,23 @@
+#! /usr/bin/env bash
+
+SELECTED_PROJECT
+CODE_DIR="$HOME/code"
+
+if [ $# -eq 1 ]; then
+    if [[ ! -d "$CODE_DIR/$1" ]]; then
+        echo "Project not found: $1"
+        exit 1
+    fi
+    SELECTED_PROJECT=$CODE_DIR/$1
+else
+    SELECTED_PROJECT=$(find "$CODE_DIR" -maxdepth 1 -type d -printf "%f\n" | fzf --prompt="Select a project: ")
+fi
+
+if [[ -z "$SELECTED_PROJECT" ]]; then
+    echo "No project selected."
+    exit 0
+fi
+
+# Replace dots with underscores for tmux session name
+SELECTED_NAME=$(basename "$SELECTED_PROCJET" | tr . _)
+mux start dev $SELECTED_NAME
