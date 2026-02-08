@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# Read paths.config and create symlinks
+while IFS= read -r line; do
+    # Skip empty lines and comments
+    [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]] && continue
+    
+    # Parse source and destination
+    IFS=':' read -r source dest <<< "$line"
+    
+    # Evaluate variables like $(pwd) and $HOME
+    source=$(eval echo "$source")
+    dest=$(eval echo "$dest")
+    
+    # Check if symlink already exists
+    if [ -L "$dest" ] && [ "$(readlink -f "$dest")" = "$(readlink -f "$source")" ]; then
+        echo "Symlink already exists: $dest -> $source"
+    else
+        # Create parent directory if needed
+        mkdir -p "$(dirname "$dest")"
+        
+        # Create symlink
+        ln -sf "$source" "$dest"
+        echo "Created symlink: $dest -> $source"
+    fi
+done < paths.config

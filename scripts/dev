@@ -1,23 +1,27 @@
-#! /usr/bin/env bash
+#! /usr/bin/env sh
 
-SELECTED_PROJECT
+SELECTED_PROJECT=""
 CODE_DIR="$HOME/code"
 
 if [ $# -eq 1 ]; then
-    if [[ ! -d "$CODE_DIR/$1" ]]; then
+    if [ ! -d "$CODE_DIR/$1" ]; then
         echo "Project not found: $1"
         exit 1
     fi
-    SELECTED_PROJECT=$CODE_DIR/$1
+    SELECTED_PROJECT="$CODE_DIR/$1"
 else
-    SELECTED_PROJECT=$(find "$CODE_DIR" -maxdepth 1 -type d -printf "%f\n" | fzf --prompt="Select a project: ")
+    SELECTED_PROJECT=$(find "$CODE_DIR" -maxdepth 1 -type d | sed 's|.*/||' | fzf --prompt="Select a project: ")
+    if [ -n "$SELECTED_PROJECT" ]; then
+        SELECTED_PROJECT="$CODE_DIR/$SELECTED_PROJECT"
+    fi
 fi
 
-if [[ -z "$SELECTED_PROJECT" ]]; then
+if [ -z "$SELECTED_PROJECT" ]; then
     echo "No project selected."
     exit 0
 fi
 
 # Replace dots with underscores for tmux session name
-SELECTED_NAME=$(basename "$SELECTED_PROCJET" | tr . _)
-mux start dev $SELECTED_NAME
+SELECTED_NAME=$(basename "$SELECTED_PROJECT" | tr . _)
+echo "Starting tmux session for project: $SELECTED_NAME"
+tmuxinator start dev "$SELECTED_NAME"

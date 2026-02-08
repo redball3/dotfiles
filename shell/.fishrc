@@ -6,9 +6,8 @@ alias mkdir='mkdir -pv'
 alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
-alias reload='source ~/.config/fish/config.fish'
+alias reload='omf reload'
 alias vim='nvim'
-alias dev='$HOME/sc'
 alias mux='tmuxinator'
 
 # >>> JVM installed by coursier >>>
@@ -19,3 +18,11 @@ set -gx PATH "$PATH:/home/richie/.cache/coursier/arc/https/github.com/adoptium/t
 # >>> coursier install directory >>>
 set -gx PATH "$PATH:/home/richie/.local/share/coursier/bin"
 # <<< coursier install directory <<<
+
+set -gx PATH "$PATH:/home/richie/scripts"
+set -gx EDITOR "nvim"
+
+# >>> gems install directory >>>
+set -U fish_user_paths (ruby -e 'print Gem.user_dir')/bin $fish_user_paths
+# <<< gems install directory <<<
+
