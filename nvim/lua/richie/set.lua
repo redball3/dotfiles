@@ -31,3 +31,6 @@ vim.opt.updatetime = 50
 vim.opt.colorcolumn = "80"
 
 vim.opt.mouse = ""
+
+vim.g.loaded_netrw       = 1
+vim.g.loaded_netrwPlugin = 1
