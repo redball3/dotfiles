@@ -1,28 +1,44 @@
-source /usr/share/cachyos-fish-config/cachyos-config.fish
+#!/bin/bash
 
-alias bashprofile='vim ~/.config/fish/config.fish'
+# Fish config — OS-agnostic
+
+# CachyOS-specific base config (Linux only)
+if test -f /usr/share/cachyos-fish-config/cachyos-config.fish
+    source /usr/share/cachyos-fish-config/cachyos-config.fish
+end
+
+# macOS: add Homebrew to PATH
+if test (uname) = "Darwin"
+    fish_add_path /opt/homebrew/bin
+    fish_add_path /usr/local/bin
+end
+
+alias bashprofile='nvim $HOME/.config/fish/config.fish'
 alias ls='ls --color -l -n'
 alias mkdir='mkdir -pv'
 alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
-alias reload='omf reload'
+alias reload='exec fish'
 alias vim='nvim'
 alias mux='tmuxinator'
 
 # >>> JVM installed by coursier >>>
-set -gx JAVA_HOME "/home/richie/.cache/coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%252B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz/jdk-21.0.10+7"
-set -gx PATH "$PATH:/home/richie/.cache/coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%252B7/OpenJDK21U-jdk_x64_linux_hotspot_21.0.10_7.tar.gz/jdk-21.0.10+7/bin"
+if test -d "$HOME/.cache/coursier/arc"
+    set -gx JAVA_HOME (find "$HOME/.cache/coursier/arc" -maxdepth 5 -name "jdk*" -type d 2>/dev/null | head -1)
+end
 # <<< JVM installed by coursier <<<
 
 # >>> coursier install directory >>>
-set -gx PATH "$PATH:/home/richie/.local/share/coursier/bin"
+fish_add_path "$HOME/.local/share/coursier/bin"
 # <<< coursier install directory <<<
 
-set -gx PATH "$PATH:/home/richie/scripts"
+fish_add_path "$HOME/scripts"
 set -gx EDITOR "nvim"
 
 # >>> gems install directory >>>
-set -U fish_user_paths (ruby -e 'print Gem.user_dir')/bin $fish_user_paths
+if command -v ruby > /dev/null
+    fish_add_path (ruby -e 'print Gem.user_dir')/bin
+end
 # <<< gems install directory <<<
 

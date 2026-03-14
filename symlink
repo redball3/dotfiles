@@ -1,5 +1,7 @@
 #!/bin/bash
 
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Read paths.config and create symlinks
 while IFS= read -r line; do
     # Skip empty lines and comments
@@ -8,8 +10,8 @@ while IFS= read -r line; do
     # Parse source and destination
     IFS=':' read -r source dest <<< "$line"
     
-    # Evaluate variables like $(pwd) and $HOME
-    source=$(eval echo "$source")
+    # Evaluate variables like $(pwd) and $HOME, with DOTFILES_DIR as base
+    source=$(cd "$DOTFILES_DIR" && eval echo "$source")
     dest=$(eval echo "$dest")
     
     # Check if symlink already exists
@@ -23,4 +25,4 @@ while IFS= read -r line; do
         ln -sf "$source" "$dest"
         echo "Created symlink: $dest -> $source"
     fi
-done < paths.config
+done < "$DOTFILES_DIR/paths.config"
