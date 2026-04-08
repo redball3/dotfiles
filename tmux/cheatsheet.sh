@@ -84,5 +84,6 @@ printf "\n"; div
 header "MISC"
 row "prefix + r"          "Reload config"
 row "prefix + H"          "This cheatsheet"
+row "prefix + L"          "LastPass picker"
 row "prefix + :"          "Command prompt"
 printf "\n"
