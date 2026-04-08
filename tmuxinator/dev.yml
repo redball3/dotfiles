@@ -1,7 +1,7 @@
 # /Users/richielee/.config/tmuxinator/kafsvc.yml
 
 name: <%=@args[0]%>
-root: ~/code/<%=@args[0]%>
+root: ~/code/<%=@args[1]%>
 
 # Optional tmux socket
 # socket_name: foo
@@ -53,4 +53,4 @@ windows:
       panes:
         - vim .
         - fish
-        - fish
+        - copilot
