@@ -1,22 +1,56 @@
-#! /usr/bin/env bash
+#!/bin/bash
 
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FISH_CONFIG_DIR="$HOME/.config/fish"
 
+# Detect OS and architecture
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
 # Install Golang
-if [[ ! command -v go &> /dev/null ]];
-then
+if ! command -v go &>/dev/null; then
     echo "Installing Golang..."
-    curl -O https://dl.google.com/go/go1.20.5.linux-amd64.tar.gz
-    sudo tar -C /usr/local -xzf go1.20.5.linux-amd64.tar.gz
-    rm go1.20.5.linux-amd64.tar.gz
+    case "$OS" in
+        Darwin)
+            case "$ARCH" in
+                arm64) GO_TARBALL="go1.22.3.darwin-arm64.tar.gz" ;;
+                x86_64) GO_TARBALL="go1.22.3.darwin-amd64.tar.gz" ;;
+                *) echo "Unsupported arch: $ARCH"; exit 1 ;;
+            esac
+            ;;
+        Linux)
+            case "$ARCH" in
+                x86_64) GO_TARBALL="go1.22.3.linux-amd64.tar.gz" ;;
+                aarch64) GO_TARBALL="go1.22.3.linux-arm64.tar.gz" ;;
+                *) echo "Unsupported arch: $ARCH"; exit 1 ;;
+            esac
+            ;;
+        *) echo "Unsupported OS: $OS"; exit 1 ;;
+    esac
+    curl -O "https://dl.google.com/go/$GO_TARBALL"
+    sudo tar -C /usr/local -xzf "$GO_TARBALL"
+    rm "$GO_TARBALL"
 else
     echo "Golang is already installed."
 fi
+
 # Install Scala/Coursier
-
-# On x86-64 (aka AMD64)
 echo "Installing Coursier..."
-curl -fL "https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" | gzip -d > /tmp/cs && chmod +x /tmp/cs
-./tmp/cs setup --yes
-
+case "$OS" in
+    Darwin)
+        case "$ARCH" in
+            arm64) CS_URL="https://github.com/coursier/launchers/raw/master/cs-aarch64-apple-darwin.gz" ;;
+            x86_64) CS_URL="https://github.com/coursier/launchers/raw/master/cs-x86_64-apple-darwin.gz" ;;
+        esac
+        ;;
+    Linux)
+        case "$ARCH" in
+            x86_64) CS_URL="https://github.com/coursier/launchers/raw/master/cs-x86_64-pc-linux.gz" ;;
+            aarch64) CS_URL="https://github.com/coursier/launchers/raw/master/cs-aarch64-pc-linux.gz" ;;
+            *) echo "Unsupported arch: $ARCH"; exit 1 ;;
+        esac
+        ;;
+esac
+curl -fL "$CS_URL" | gzip -d > /tmp/cs && chmod +x /tmp/cs
+/tmp/cs setup --yes
 

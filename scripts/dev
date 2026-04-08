@@ -22,6 +22,19 @@ if [ -z "$SELECTED_PROJECT" ]; then
 fi
 
 # Replace dots with underscores for tmux session name
-SELECTED_NAME=$(basename "$SELECTED_PROJECT" | tr . _)
-echo "Starting tmux session for project: $SELECTED_NAME"
-tmuxinator start dev "$SELECTED_NAME"
+SELECTED_FOLDER=$(basename "$SELECTED_PROJECT")
+SESSION_NAME=$(echo "$SELECTED_FOLDER" | tr . _)
+
+# Attach to existing session if it already exists (e.g. restored by tmux-continuum)
+if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
+    echo "Attaching to existing session: $SESSION_NAME"
+    if [ -n "$TMUX" ]; then
+        tmux switch-client -t "$SESSION_NAME"
+    else
+        tmux attach-session -t "$SESSION_NAME"
+    fi
+    exit 0
+fi
+
+echo "Starting tmux session for project: $SESSION_NAME"
+tmuxinator start dev "$SESSION_NAME" "$SELECTED_FOLDER"
