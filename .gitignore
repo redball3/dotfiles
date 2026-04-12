@@ -1,2 +1,3 @@
 /tmux/plugins
 nas/**/.env
+shell/.secrets.fish
