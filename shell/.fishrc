@@ -37,9 +37,10 @@ fish_add_path "$HOME/scripts"
 set -gx EDITOR "nvim"
 
 # Secrets (gitignored, not committed)
-if test -f "$HOME/.config/fish/.secrets.fish"
-    source "$HOME/.config/fish/.secrets.fish"
+if not test -f "$HOME/.config/fish/.secrets.fish"
+    touch "$HOME/.config/fish/.secrets.fish"
 end
+source "$HOME/.config/fish/.secrets.fish"
 
 # >>> gems install directory >>>
 if command -v ruby > /dev/null
